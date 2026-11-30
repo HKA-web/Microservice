@@ -14,6 +14,8 @@ SECURE_SSL_REDIRECT: false
 
 SITE_ID: 1
 
+STATIC_ROOT: /app/staticfiles
+
 CHANNEL_DEFAULT: redis
 CHANNEL_MSGPACK: true
 
@@ -22,11 +24,11 @@ CACHES.redis.LOCATION: redis://:${REDIS_PASSWORD}@microservice-redis:6379/0
 
 INSTALLED_MODULE:
   - core
-  - notification
 
-NOTIFICATION.ONESIGNAL_BASE_URL: https://api.onesignal.com
-NOTIFICATION.NTFY_BASE_URL: http://ntfy:8085
-NOTIFICATION.NTFY_PORT: 8085
+NOTIFICATION:
+  ONESIGNAL_BASE_URL: https://api.onesignal.com
+  NTFY_BASE_URL: http://ntfy:8085
+  NTFY_PORT: 8085
 
 MANAGE_CLEAR_CONSOLE: false
 NUMBERING_PATTERN: a-zA-Z0-9.()@#:\[\]
@@ -35,9 +37,10 @@ WHATSAPP.HOST: whatsapp-engine
 WHATSAPP.PORT: 3002
 WHATSAPP.WEBHOOK_URL: ws://microservice-web:8008/ws/whatsapp/webhook/
 
-TELEGRAM.HOST: telegram-engine
-TELEGRAM.PORT: 3003
-TELEGRAM.WEBHOOK_URL: ws://microservice-web:8008/ws/telegram/webhook/
+TELEGRAM:
+  HOST: telegram-engine
+  PORT: 3003
+  WEBHOOK_URL: ws://microservice-web:8008/ws/telegram/webhook/
 
 DATABASES_DEFAULT: postgres
 DATABASES.postgres.ENGINE: django.db.backends.postgresql
