@@ -44,3 +44,34 @@ Jika ingin menyertakan Nginx reverse proxy (port `80`):
 | `./docker.sh update` | Rebuild image, migrasi, dan restart service |
 | `./docker.sh clean` | Hapus container berhenti dan dangling images |
 | `./docker.sh help` | Tampilkan daftar bantuan perintah |
+
+
+---
+
+## Tips & Troubleshooting
+
+1. **Port sudah terpakai (`Bind for 0.0.0.0:5432 / 6379 / 8008 failed: port is already allocated`)**
+   - Ubah host port di `.env` (`POSTGRES_PORT=5433`, `REDIS_PORT=6380`, `APP_PORT=8009`, atau `NGINX_HTTP_PORT=8080`), lalu jalankan ulang `./docker.sh up`.
+   - Tidak perlu mengubah `microservice.docker.yaml` karena komunikasi antar-container di `microservice_net` tetap memakai port internal (`5432` / `6379`).
+
+2. **`service "migrate" didn't complete successfully` (`STATIC_ROOT` belum diset)**
+   - Pastikan `STATIC_ROOT: /app/staticfiles` ada di `microservice.docker.yaml` (atau `STATIC_ROOT = BASE_DIR / 'staticfiles'` di `setup/settings.py`), lalu jalankan ulang `./docker.sh`.
+
+3. **`KeyError: 'whatsapp'` / `'telegram'` / `'notification'` pada container worker**
+   - Artinya image `microservice-core:latest` belum menyertakan folder modul terbaru.
+   - Rebuild image dari folder **root** lalu recreate worker di folder modul:
+     ```bash
+     ./docker.sh update
+     cd {nama_module} && ./docker.sh down && ./docker.sh up
+     ```
+
+4. **Perubahan di `microservice.example.yaml` tidak otomatis masuk ke `microservice.docker.yaml`**
+   - `docker.sh` hanya men-generate `microservice.docker.yaml` sekali saat file belum ada. Untuk regenerate ulang dari template terbaru tanpa menimpa `.env`:
+     ```bash
+     rm microservice.docker.yaml
+     ./docker.sh install
+     ```
+   - Pastikan section modul seperti `TELEGRAM:` dan `NOTIFICATION:` memakai format nested YAML (bukan dot-notation `TELEGRAM.HOST`), agar terbaca oleh `yamlconfig`.
+
+5. **Perubahan kode tidak berefek setelah rebuild**
+   - Jika ada lebih dari satu salinan folder project, pastikan kamu menjalankan `./docker.sh` di folder yang benar-benar di-mount oleh container (cek dengan `docker inspect <nama-container> --format "{{range .Mounts}}{{.Source}} -> {{.Destination}}{{println}}{{end}}"`).
