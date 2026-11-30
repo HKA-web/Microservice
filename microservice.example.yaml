@@ -1,7 +1,12 @@
+# ==============================================================================
+# Core Microservice Configuration Template (Full Docker)
+# Used by docker.sh to generate microservice.docker.yaml
+# ==============================================================================
+
 ALLOWED_HOSTS:
   - '*'
 
-DEBUG: true
+DEBUG: false
 
 PORT: 8008
 
@@ -13,53 +18,67 @@ CHANNEL_DEFAULT: redis
 CHANNEL_MSGPACK: true
 
 CACHES_DEFAULT: redis
-CACHES.redis.LOCATION: redis://{username-redis}:{password-redis}@127.0.0.1:6379
+CACHES.redis.LOCATION: redis://:${REDIS_PASSWORD}@microservice-redis:6379/0
 
 INSTALLED_MODULE:
   - core
   - notification
 
 NOTIFICATION.ONESIGNAL_BASE_URL: https://api.onesignal.com
-NOTIFICATION.NTFY_BASE_URL: https://ntfy.sh
+NOTIFICATION.NTFY_BASE_URL: http://ntfy:8085
 NOTIFICATION.NTFY_PORT: 8085
 
-MANAGE_CLEAR_CONSOLE: true
+MANAGE_CLEAR_CONSOLE: false
 NUMBERING_PATTERN: a-zA-Z0-9.()@#:\[\]
 
+WHATSAPP.HOST: whatsapp-engine
 WHATSAPP.PORT: 3002
-WHATSAPP.WEBHOOK_URL: ws://127.0.0.1:8008/ws/whatsapp/webhook/
+WHATSAPP.WEBHOOK_URL: ws://microservice-web:8008/ws/whatsapp/webhook/
 
+TELEGRAM.HOST: telegram-engine
 TELEGRAM.PORT: 3003
-TELEGRAM.WEBHOOK_URL: ws://127.0.0.1:8008/ws/telegram/webhook/
+TELEGRAM.WEBHOOK_URL: ws://microservice-web:8008/ws/telegram/webhook/
 
 DATABASES_DEFAULT: postgres
 DATABASES.postgres.ENGINE: django.db.backends.postgresql
-DATABASES.postgres.HOST: 127.0.0.1
+DATABASES.postgres.HOST: microservice-postgres
 DATABASES.postgres.PORT: 5432
 DATABASES.postgres.NAME: microservice
 DATABASES.postgres.USER: postgres
-DATABASES.postgres.PASSWORD: {password-database-postgres}
+DATABASES.postgres.PASSWORD: ${POSTGRES_PASSWORD}
 
 DATABASES.WHATSAPP:
-    ENGINE: django.db.backends.postgresql
-    HOST: localhost
-    NAME: {nama-database-whatsapp}
-    USER: postgres
-    PASSWORD: {password-database-whatsapp}
-    PORT: 5432
-    MIGRATE: false
-    ATOMIC_REQUESTS: false
-    CONN_HEALTH_CHECKS: true
-    VERSION_CHECK: false
+  ENGINE: django.db.backends.postgresql
+  HOST: microservice-postgres
+  NAME: microservice
+  USER: postgres
+  PASSWORD: ${POSTGRES_PASSWORD}
+  PORT: 5432
+  MIGRATE: false
+  ATOMIC_REQUESTS: false
+  CONN_HEALTH_CHECKS: true
+  VERSION_CHECK: false
 
 DATABASES.TELEGRAM:
-    ENGINE: django.db.backends.postgresql
-    HOST: localhost
-    NAME: {nama-database-telegram}
-    USER: postgres
-    PASSWORD: {password-database-telegram}
-    PORT: 5432
-    MIGRATE: false
-    ATOMIC_REQUESTS: false
-    CONN_HEALTH_CHECKS: true
-    VERSION_CHECK: false
+  ENGINE: django.db.backends.postgresql
+  HOST: microservice-postgres
+  NAME: microservice
+  USER: postgres
+  PASSWORD: ${POSTGRES_PASSWORD}
+  PORT: 5432
+  MIGRATE: false
+  ATOMIC_REQUESTS: false
+  CONN_HEALTH_CHECKS: true
+  VERSION_CHECK: false
+
+DATABASES.NOTIFICATION:
+  ENGINE: django.db.backends.postgresql
+  HOST: microservice-postgres
+  NAME: microservice
+  USER: postgres
+  PASSWORD: ${POSTGRES_PASSWORD}
+  PORT: 5432
+  MIGRATE: false
+  ATOMIC_REQUESTS: false
+  CONN_HEALTH_CHECKS: true
+  VERSION_CHECK: false

@@ -1,0 +1,37 @@
+# Python & Virtual Environments
+env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Module Engines & Heavy Dependencies (handled by their own Dockerfiles)
+**/node_modules/
+whatsapp/engine/baileys/sessions/
+notification/engine/ntfy/data/
+
+# Local Configs, Secrets & Runtime Data
+.env
+.env.*
+!.env.docker.example
+microservice.yaml
+microservice.docker.yaml
+data/
+staticfiles/
+media/
+backups/
+*.pid
+*.log
+*.sqlite3
+
+# Git & IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

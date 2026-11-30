@@ -1,9 +1,10 @@
 import base64
 import io
+import os
 import platform
 import socket
+import sys
 from termcolor import colored
-from bin import *
 
 
 def main():

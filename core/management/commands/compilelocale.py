@@ -36,7 +36,6 @@ class Command(BaseCommand):
                 stderr=subprocess.PIPE,
                 universal_newlines=True,
                 cwd=djangosettings.BASE_DIR,
-                encoding='cp437',
                 shell=True,
             )
             for outline in iter(process.stdout.readline, ''):

@@ -1,34 +1,46 @@
-## Requirements
-- Python : 3.12.4
-- Django : 5.2
-- Node.js : v20+
-- PostgreSQL
-- Redis
+# Core Microservice (Full Docker)
+
+Core service berbasis **Python 3.12 / Django 5.2 ASGI (Daphne)**, **Huey Task Queue**, **PostgreSQL 16**, **Redis 7**, dan opsional **Nginx**.
 
 ---
 
-## Cara Instalasi
+## Requirements
+- Docker Engine & Docker Compose v2 (`docker compose`)
+- Bash (Linux / macOS / WSL2 / Git Bash)
 
-### 1. Setup Backend (Python)
-Buat dan aktifkan virtual environment, kemudian install dependencies:
+---
+
+## Instalasi
+
 ```bash
-# Windows
-python -m venv env
-.\env\Scripts\activate
-
-# Install dependensi
-pip install -r requirements.txt
+chmod +x docker.sh
+./docker.sh
 ```
 
-### 2. Konfigurasi Sistem
-Pastikan konfigurasi di `microservice.yaml` sudah sesuai dengan database PostgreSQL dan Redis Anda.
+> Cukup jalankan `./docker.sh` tanpa argumen:
+> - **Belum ter-install**: otomatis membuat network `microservice_net`, generate `.env` & `microservice.docker.yaml` dengan password acak, build image, migrasi database, `collectstatic`, dan menyalakan semua service (`postgres`, `redis`, `web`, `worker-high`, `worker-low`).
+> - **Sudah ter-install**: otomatis menyalakan container (`up`) dan menampilkan status.
 
-Jalankan migrasi database utama jika diperlukan:
+Jika ingin menyertakan Nginx reverse proxy (port `80`):
 ```bash
-python manage.py migrate
+./docker.sh install --nginx
 ```
 
-### 3. Jalankan Server
-```bash
-python manage.py runserver
-```
+---
+
+## Perintah Pengelolaan
+
+| Perintah | Fungsi |
+| :--- | :--- |
+| `./docker.sh` | Instalasi otomatis (awal) atau start container (`up`) |
+| `./docker.sh status` | Cek status container, healthcheck, dan network |
+| `./docker.sh logs [service]` | Lihat log container secara live |
+| `./docker.sh up` / `down` / `restart` | Start, stop, atau restart container core |
+| `./docker.sh migrate` | Jalankan migrasi Django & `collectstatic` |
+| `./docker.sh compilemessages` | Kompilasi file locale (`.po` -> `.mo`) |
+| `./docker.sh createsuperuser` | Buat akun superuser Django |
+| `./docker.sh shell [django]` | Masuk ke bash container `web` (atau Django shell) |
+| `./docker.sh backup` | Dump database PostgreSQL ke folder `backups/` |
+| `./docker.sh update` | Rebuild image, migrasi, dan restart service |
+| `./docker.sh clean` | Hapus container berhenti dan dangling images |
+| `./docker.sh help` | Tampilkan daftar bantuan perintah |
